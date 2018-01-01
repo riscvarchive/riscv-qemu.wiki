@@ -12,8 +12,8 @@ The RISC-V QEMU port implements the following specifications:
 
 The RISC-V QEMU port supports the following instruction set extensions:
 
-- RV32IMAFDCSU
-- RV64IMAFDCSU
+- RV32GC with Supervisor-mode and User-mode (RV32IMAFDCSU)
+- RV64GC with Supervisor-mode and User-mode (RV64IMAFDCSU)
 
 The RISC-V QEMU port adds the following targets to QEMU:
 
@@ -29,7 +29,7 @@ The RISC-V QEMU port supports the following hardware blocks:
 - SiFive PLIC (Platform Level Interrupt Controller)
 - SiFive UART, PRCI, AON, PWM, QSPI support is partially implemented
 - VirtIO MMIO (GPEX PCI support will be added in a future patch)
-- Generic 16550A UART emulation using 'hw/char/serial.c'
+- Generic 16550A UART emulation using `hw/char/serial.c`
 
 The RISC-V QEMU full system emulator supports 5 machines:
 
