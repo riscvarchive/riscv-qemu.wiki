@@ -50,15 +50,19 @@ Here is the tree for this first upstream patch submission:
 This is a list of RISC-V QEMU Port Contributors:
 
 - Alex Suykov
+- Andreas Schwab
 - Antony Pavlov
 - Bastian Koppelmann
 - Bruce Hoult
 - Chih-Min Chao
 - Daire McNamara
+- Darius Rad
 - David Abdurachmanov
 - Ivan Griffin
+- Jim Wilson
 - Kito Cheng
 - Michael Clark
 - Palmer Dabbelt
+- Richard Henderson
 - Sagar Karandikar
 - Stefan O'Rear
