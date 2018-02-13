@@ -43,9 +43,9 @@ Here are instructions for building a busybox+dropbear root image for the `virt` 
 
 - https://github.com/michaeljclark/busybear-linux
 
-Here is the tree for this first upstream patch submission:
+Here is the tree for the latest upstream patch submission:
 
-- https://github.com/riscv/riscv-qemu/tree/qemu-upstream-v1
+- https://github.com/riscv/riscv-qemu/tree/qemu-upstream-v5
 
 This is a list of RISC-V QEMU Port Contributors:
 
