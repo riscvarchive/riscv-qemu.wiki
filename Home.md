@@ -58,6 +58,7 @@ This is a list of RISC-V QEMU Port Contributors:
 - Daire McNamara
 - Darius Rad
 - David Abdurachmanov
+- Hesham Almatary
 - Ivan Griffin
 - Jim Wilson
 - Kito Cheng
