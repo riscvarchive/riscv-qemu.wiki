@@ -53,7 +53,7 @@ Here are instructions for building a busybox+dropbear root image for the `virt` 
 
 - https://github.com/michaeljclark/busybear-linux
 
-Here are instructions for building risc-qemu, riscv-linux, and a buildroot filesystem using freedom-u-sdk
+Here are instructions for building risc-qemu, riscv-linux, and a buildroot filesystem using the freedom-u-sdk:
 
 - https://github.com/sifive/freedom-u-sdk/
 
