@@ -57,7 +57,7 @@ Here are links to information for the Fedora images for RISC-V:
 
 - https://fedoraproject.org/wiki/Architectures/RISC-V
 
-Below are instructions for building riscv-qemu, riscv-linux, and a root filesystem using SiFive's freedom-u-sdk:
+Below are instructions for building riscv-qemu, riscv-linux, and a root filesystem based on buildroot using SiFive's freedom-u-sdk:
 
 - https://github.com/sifive/freedom-u-sdk/
 
