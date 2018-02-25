@@ -61,7 +61,7 @@ Below are instructions for building riscv-qemu, riscv-linux, and a root filesyst
 
 - https://github.com/sifive/freedom-u-sdk/
 
-Note: make sure to unset RISCV environment variable if you have it set as buildroot needs a specific version of riscv-gnu-toolchain
+Note: make sure to unset RISCV environment variable if you have it set as buildroot needs a specific version of riscv-gnu-toolchain.
 
 ```
 unset RISCV
