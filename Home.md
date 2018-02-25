@@ -43,9 +43,9 @@ The RISC-V QEMU full system emulator supports 5 machines:
 
 - 'spike_v1.9';  CLINT, PLIC, HTIF console, config-string, Priv ISA v1.9.1
 - 'spike_v1.10'; CLINT, PLIC, HTIF console, device-tree, Priv ISA v1.10
-- 'virt'; CLINT, PLIC, 16550A UART, VirtIO, device-tree, Priv ISA v1.10
 - 'sifive_e300'; CLINT, PLIC, SiFive UART, HiFive1 compat, Priv ISA v1.10
 - 'sifive_u500'; CLINT, PLIC, SiFive UART, device-tree, Priv ISA v1.10
+- 'virt'; CLINT, PLIC, 16550A UART, VirtIO, device-tree, Priv ISA v1.10
 
 ### Linux Images
 
