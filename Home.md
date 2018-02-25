@@ -15,21 +15,29 @@ The RISC-V QEMU port supports the following instruction set extensions:
 - RV32GC with Supervisor-mode and User-mode (RV32IMAFDCSU)
 - RV64GC with Supervisor-mode and User-mode (RV64IMAFDCSU)
 
-The RISC-V QEMU port adds the following targets to QEMU:
+### Targets
 
-- riscv32-softmmu
-- riscv64-softmmu
-- riscv32-linux-user
-- riscv64-linux-user
+The RISC-V QEMU port supports the following targets:
 
-The RISC-V QEMU port supports the following hardware blocks:
+- **riscv32-softmmu** _(RV32 full-system emulator)_
+- **riscv64-softmmu** _(RV64 full-system emulator)_
+- **riscv32-linux-user** _(RV32 linux user-mode emulator)_
+- **riscv64-linux-user** _(RV64 linux user-mode emulator)_
+
+### Features
+
+The RISC-V QEMU port supports the following hardware blocks and features:
 
 - HTIF Console (Host Target Interface)
 - SiFive CLINT (Core Local Interruptor) for Timer interrupts and IPIs
 - SiFive PLIC (Platform Level Interrupt Controller)
+- SiFive Test (Test Finisher) for exiting simulation
 - SiFive UART, PRCI, AON, PWM, QSPI support is partially implemented
 - VirtIO MMIO (GPEX PCI support will be added in a future patch)
-- Generic 16550A UART emulation using `hw/char/serial.c`
+- Generic 16550A UART emulation using 'hw/char/serial.c'
+- MTTCG and SMP support (PLIC and CLINT) on the 'virt' machine
+
+### Machines
 
 The RISC-V QEMU full system emulator supports 5 machines:
 
@@ -38,6 +46,8 @@ The RISC-V QEMU full system emulator supports 5 machines:
 - 'virt'; CLINT, PLIC, 16550A UART, VirtIO, device-tree, Priv ISA v1.10
 - 'sifive_e300'; CLINT, PLIC, SiFive UART, HiFive1 compat, Priv ISA v1.10
 - 'sifive_u500'; CLINT, PLIC, SiFive UART, device-tree, Priv ISA v1.10
+
+### Linux Images
 
 Here are instructions for building a busybox+dropbear root image for the `virt` machine:
 
@@ -56,9 +66,35 @@ cd freedom-u-sdk
 make qemu
 ```
 
+### SMP Support
+
+To use SMP support, you'll need the recent version of QEMU, at least the `qemu-upstream-v5` branch which is what the default `riscv-next` branch is based on, and you need to use the `virt` machine.
+
+To build an SMP linux-kernel, run menuconfig, enable "Platform Type" -> "Symmetric Multi-Processing"
+```
+make ARCH=riscv menuconfig
+```
+
+To enable SMP in QEMU, add `-smp cpus=4` to the command line.
+
+The following command line invokes the `virt` machine with a root filesystem in `root.bin`:
+
+```
+qemu-system-riscv64 -nographic -machine virt -smp cpus=4 -kernel qemu-images/bbl-linux-4.15 -append "root=/dev/vda ro" -drive file=root.bin,format=raw,id=hd0 -device virtio-blk-device,drive=hd0`
+```
+
+SMP has been tested with the following riscv-linux branches.
+
+- https://github.com/riscv/riscv-linux/tree/riscv-linux-4.14
+- https://github.com/riscv/riscv-linux/tree/riscv-linux-4.15
+
+### Upstream Patches
+
 Here is the tree for the latest upstream patch submission:
 
-- https://github.com/riscv/riscv-qemu/tree/qemu-upstream-v5
+- https://github.com/riscv/riscv-qemu/tree/qemu-upstream-v6
+
+### Contributors
 
 This is a list of RISC-V QEMU Port Contributors:
 
@@ -79,4 +115,5 @@ This is a list of RISC-V QEMU Port Contributors:
 - Palmer Dabbelt
 - Richard Henderson
 - Sagar Karandikar
+- Shea Levy
 - Stefan O'Rear
