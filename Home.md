@@ -66,11 +66,11 @@ cd freedom-u-sdk
 make qemu
 ```
 
-### SMP Support
+### Linux SMP Support
 
-To use SMP support, you'll need the recent version of QEMU, at least the `qemu-upstream-v5` branch which is what the default `riscv-next` branch is based on, and you need to use the `virt` machine.
+To use SMP support in riscv-linux, you'll need a recent version of riscv-qemu, at least the `qemu-upstream-v5` branch which is now what the default `riscv-next` branch is based on. You will also need to use the `virt` machine which is currently the only machine that allows more than 1 core (up to 8 cores with the default version of `riscv-pk/bbl`).
 
-To build an SMP linux-kernel, run menuconfig, enable "Platform Type" -> "Symmetric Multi-Processing"
+To build an SMP linux-kernel, run menuconfig and enable "Platform Type" -> "Symmetric Multi-Processing"
 ```
 make ARCH=riscv menuconfig
 ```
