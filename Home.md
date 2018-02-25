@@ -53,6 +53,10 @@ Here are instructions for building a busybox+dropbear root image for the `virt` 
 
 - https://github.com/michaeljclark/busybear-linux
 
+Here is information on bootstrapping of Fedora images for RISC-V:
+
+- https://fedoraproject.org/wiki/Architectures/RISC-V/Bootstrapping
+
 Here are instructions for building risc-qemu, riscv-linux, and a buildroot filesystem using the freedom-u-sdk:
 
 - https://github.com/sifive/freedom-u-sdk/
