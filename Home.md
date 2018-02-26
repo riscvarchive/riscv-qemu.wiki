@@ -71,6 +71,37 @@ make -j$(nproc)
 make install
 ```
 
+### Invocation
+
+Invoking the `spike` machine:
+
+```
+qemu-system-riscv64 -nographic -machine spike_v1.10 -kernel bbl-linux-4.15
+```
+
+**Note:** _this depends on bbl configured with a linux kernel plus initramfs payload._
+
+Invoking the `sifive_e300` machine with a HiFive1 binary:
+
+```
+qemu-system-riscv32 -nographic -machine sifive_e300 -kernel freedom-e-sdk/software/hello/hello
+```
+
+**Note:** _this depends on SiFive's freedom-e-sdk examples compiled for the HiFive1._
+
+Invoking the `virt` machine with virtual disk and tun/tap networking:
+
+```
+qemu-system-riscv64 -nographic -machine virt -kernel bbl-linux-4.15 \
+    -append "root=/dev/vda ro console=ttyS0" \
+    -drive file=root.bin,format=raw,id=hd0 \
+    -device virtio-blk-device,drive=hd0 \
+    -netdev type=tap,script=qemu-ifup,downscript=qemu-ifdown,id=net0 \
+    -device virtio-net-device,netdev=net0
+```
+
+**Note:** _this depends on a filesystem in `root.bin` as well as `qemu-ifup` and `qemu-ifdown` scripts for your platform. The invoking user also requires privileges to create the tun/tap device._
+
 ### Linux Images
 
 Here are instructions for building a busybox+dropbear root image for the `virt` machine:
