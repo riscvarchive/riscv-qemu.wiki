@@ -47,6 +47,30 @@ The RISC-V QEMU full system emulator supports 5 machines:
 - 'sifive_u500'; CLINT, PLIC, SiFive UART, device-tree, Priv ISA v1.10
 - 'virt'; CLINT, PLIC, 16550A UART, VirtIO, device-tree, Priv ISA v1.10
 
+### Build and Install
+
+Building the full system emulator and the user mode emulator on Linux:
+
+```
+git clone --recursive https://github.com/riscv/riscv-qemu.git
+cd riscv-qemu
+./configure \
+    --target-list=riscv64-softmmu,riscv32-softmmu,riscv64-linux-user,riscv32-linux-user
+make -j$(nproc)
+make install
+```
+
+Building the full system emulator on macOS or other platforms:
+
+```
+git clone --recursive https://github.com/riscv/riscv-qemu.git
+cd riscv-qemu
+./configure \
+    --target-list=riscv64-softmmu,riscv32-softmmu
+make -j$(nproc)
+make install
+```
+
 ### Linux Images
 
 Here are instructions for building a busybox+dropbear root image for the `virt` machine:
