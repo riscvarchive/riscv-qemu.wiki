@@ -120,7 +120,7 @@ Below are instructions for building riscv-qemu, riscv-linux, and a root filesyst
 
 - https://github.com/sifive/freedom-u-sdk/
 
-Note: when building freedom-u-sdk, make sure to unset the `RISCV` environment variable because buildroot needs a specific version of riscv-gnu-toolchain which is included in the freedom-u-sdk.
+**Note:** _When building freedom-u-sdk, make sure to unset the `RISCV` environment variable because buildroot needs a specific version of riscv-gnu-toolchain which is included in the freedom-u-sdk._
 
 ```
 unset RISCV
@@ -131,11 +131,51 @@ make qemu
 
 ### Linux SMP Support
 
-To use SMP support in riscv-linux, you'll need a recent version of riscv-qemu, at least the `qemu-upstream-v5` branch which is now what the default `riscv-next` branch is based on. You will also need to use the `virt` machine which is currently the only machine that allows more than 1 core (up to 8 cores with the default version of `riscv-pk/bbl`).
+To use SMP support in riscv-linux, you'll need a recent version of riscv-qemu, either `riscv-next` or at least the `qemu-upstream-v5` branch. You will also need to use the `virt` machine which is currently the only machine that allows more than 1 processor (up to 8 processor with the default version of `riscv-pk/bbl`).
 
-To build an SMP linux-kernel, run menuconfig and enable "Platform Type" -> "Symmetric Multi-Processing"
+To build an SMP kernel,checkout riscv-linux and configure with defaults:
+
 ```
+git clone --depth 1 --branch riscv-linux-4.15 https://github.com/riscv/riscv-linux.git
+cd riscv-linux
+make ARCH=riscv defconfig
+```
+
+**Note:** _Shallow clone is used for speed as this only downloads the required objects, not the entire linux history. If you want to be able to switch branches them omit the `--depth 1` option from the command line._
+
+Run menuconfig:
+
+```
+git clone https://github.com/riscv/riscv-linux.git
+cd riscv-linux
 make ARCH=riscv menuconfig
+```
+
+Enable SMP:
+
+- "Platform Type" -> "Symmetric Multi-Processing" = `[*]`
+
+Select Compiler:
+
+- "General Setup" -> "Cross-compiler tool prefix" = `riscv64-unknown-elf`
+
+Build Linux kernel:
+
+```
+make ARCH=riscv -j$(nproc)
+```
+
+Check out [riscv-pk](https://github.com/riscv/riscv-pk) and build:
+
+```
+cd ..
+git clone https://github.com/riscv/riscv-pk.git
+cd riscv-pk
+mkdir build
+cd build
+../configure --host=riscv64-unknown-elf --with-payload=../../riscv-linux/vmlinux
+make
+cp bbl ../../qemu-images/bbl-linux-4.15
 ```
 
 To enable SMP in QEMU, add `-smp cpus=4` to the command line.
