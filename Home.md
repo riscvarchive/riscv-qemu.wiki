@@ -140,10 +140,14 @@ make ARCH=riscv menuconfig
 
 To enable SMP in QEMU, add `-smp cpus=4` to the command line.
 
-The following command line invokes the `virt` machine with a root filesystem in `root.bin`:
+The following command line invokes the `virt` machine with 4 CPUs and a root filesystem in `root.bin`:
 
 ```
-qemu-system-riscv64 -nographic -machine virt -smp cpus=4 -kernel qemu-images/bbl-linux-4.15 -append "root=/dev/vda ro" -drive file=root.bin,format=raw,id=hd0 -device virtio-blk-device,drive=hd0`
+qemu-system-riscv64 -nographic -machine virt -smp cpus=4 \
+    -kernel qemu-images/bbl-linux-4.15 \
+    -append "root=/dev/vda ro" \
+    -drive file=root.bin,format=raw,id=hd0 \
+    -device virtio-blk-device,drive=hd0`
 ```
 
 SMP has been tested with the following riscv-linux branches.
