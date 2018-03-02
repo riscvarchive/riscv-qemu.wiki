@@ -199,7 +199,7 @@ SMP has been tested with the following riscv-linux branches.
 
 The RISC-V QEMU port is currently in the process of being reviewed for inclusion in upstream QEMU targeting the QEMU 2.12 release. Here is the tree for the latest upstream patch series:
 
-- https://github.com/riscv/riscv-qemu/tree/qemu-upstream-v7
+- https://github.com/riscv/riscv-qemu/tree/qemu-upstream-v8
 
 ### Contributors
 
