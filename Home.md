@@ -43,8 +43,8 @@ The RISC-V QEMU full system emulator supports 5 machines:
 
 - 'spike_v1.9';  CLINT, PLIC, HTIF console, config-string, Priv ISA v1.9.1
 - 'spike_v1.10'; CLINT, PLIC, HTIF console, device-tree, Priv ISA v1.10
-- 'sifive_e300'; CLINT, PLIC, SiFive UART, HiFive1 compat, Priv ISA v1.10
-- 'sifive_u500'; CLINT, PLIC, SiFive UART, device-tree, Priv ISA v1.10
+- 'sifive_e'; CLINT, PLIC, SiFive UART, HiFive1 compat, Priv ISA v1.10
+- 'sifive_u'; CLINT, PLIC, SiFive UART, device-tree, Priv ISA v1.10
 - 'virt'; CLINT, PLIC, 16550A UART, VirtIO, device-tree, Priv ISA v1.10
 
 ### Build and Install
@@ -84,7 +84,7 @@ qemu-system-riscv64 -nographic -machine spike_v1.10 -kernel bbl-linux-4.15
 Invoking the `sifive_e300` machine with a HiFive1 binary:
 
 ```
-qemu-system-riscv32 -nographic -machine sifive_e300 -kernel freedom-e-sdk/software/hello/hello
+qemu-system-riscv32 -nographic -machine sifive_e -kernel freedom-e-sdk/software/hello/hello
 ```
 
 **Note:** _this depends on SiFive's freedom-e-sdk examples compiled for the HiFive1._
@@ -199,7 +199,7 @@ SMP has been tested with the following riscv-linux branches.
 
 The RISC-V QEMU port is currently in the process of being reviewed for inclusion in upstream QEMU targeting the QEMU 2.12 release. Here is the tree for the latest upstream patch series:
 
-- https://github.com/riscv/riscv-qemu/tree/qemu-upstream-v8
+- https://github.com/riscv/riscv-qemu/tree/qemu-upstream-v8.1
 
 ### Contributors
 
