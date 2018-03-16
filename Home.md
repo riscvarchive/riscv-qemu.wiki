@@ -15,6 +15,10 @@ The RISC-V QEMU port supports the following instruction set extensions:
 - RV32GC with Supervisor-mode and User-mode (RV32IMAFDCSU)
 - RV64GC with Supervisor-mode and User-mode (RV64IMAFDCSU)
 
+The QEMU Wiki platform page for RISC-V is here:
+
+- https://wiki.qemu.org/Documentation/Platforms/RISCV
+
 ### Targets
 
 The RISC-V QEMU port supports the following targets:
