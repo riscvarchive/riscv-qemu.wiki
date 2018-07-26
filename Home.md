@@ -210,6 +210,7 @@ SMP has been tested with the following riscv-linux branches.
 This is a list of RISC-V QEMU Port Contributors:
 
 - Alex Suykov
+- Alistair Francis
 - Andreas Schwab
 - Antony Pavlov
 - Bastian Koppelmann
