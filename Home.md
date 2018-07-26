@@ -106,6 +106,12 @@ qemu-system-riscv64 -nographic -machine virt -kernel bbl-linux-4.15 \
 
 **Note:** _this depends on a filesystem in `root.bin` as well as `qemu-ifup` and `qemu-ifdown` scripts for your platform. The invoking user also requires privileges to create the tun/tap device._
 
+### Bare Metal Example
+
+Here's a simple baremetal program for all riscv-qemu machines (`spike`, `sifive_e`, `sifive_u` and `virt`)  for both riscv32 and riscv64:
+
+- https://github.com/michaeljclark/riscv-probe
+
 ### Linux Images
 
 Here are instructions for building a busybox+dropbear root image for the `virt` machine:
