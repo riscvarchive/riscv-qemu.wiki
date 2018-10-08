@@ -85,7 +85,7 @@ qemu-system-riscv64 -nographic -machine spike_v1.10 -kernel bbl-linux-4.15
 
 **Note:** _this depends on bbl configured with a linux kernel plus initramfs payload._
 
-Invoking the `sifive_e300` machine with a HiFive1 binary:
+Invoking the `sifive_e` machine with a HiFive1 binary:
 
 ```
 qemu-system-riscv32 -nographic -machine sifive_e -kernel freedom-e-sdk/software/hello/hello
