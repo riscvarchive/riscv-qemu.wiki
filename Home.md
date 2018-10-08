@@ -106,9 +106,9 @@ qemu-system-riscv64 -nographic -machine virt -kernel bbl-linux-4.15 \
 
 **Note:** _this depends on a filesystem in `root.bin` as well as `qemu-ifup` and `qemu-ifdown` scripts for your platform. The invoking user also requires privileges to create the tun/tap device._
 
-### Bare Metal Example
+### Bare Metal Examples
 
-Here's a simple baremetal program for all riscv-qemu machines (`spike`, `sifive_e`, `sifive_u` and `virt`)  for both riscv32 and riscv64:
+_riscv-probe_ contains several bare metal examples containing code and linker scripts that build binaries for all of the riscv-qemu machines (`spike`, `sifive_e`, `sifive_u` and `virt`) for both riscv32 and riscv64, and for the Arty A7 FPGA images of SiFive's E20 and E21 Standard Cores.
 
 - https://github.com/michaeljclark/riscv-probe
 
