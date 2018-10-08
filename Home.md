@@ -139,6 +139,45 @@ cd freedom-u-sdk
 make qemu
 ```
 
+### Development
+
+The RISC-V QEMU port development occurs in GitHub.
+
+#### Stable Branches
+
+The following are the main branches:
+
+- https://github.com/riscv/riscv-qemu/tree/qemu-for-upstream - _patches pending merge upstream_
+- https://github.com/riscv/riscv-qemu/tree/qemu-for-testing - _patches accepted for testing_
+- https://github.com/riscv/riscv-qemu/tree/riscv-all - _integration branch (upstream + test)_
+- https://github.com/riscv/riscv-qemu/tree/riscv-qemu-3.0 - _QEMU 3.0 backport branch_
+- https://github.com/riscv/riscv-qemu/tree/riscv-qemu-2.12 - _QEMU 2.12 backport branch_
+
+#### Feature Branches
+
+Experimental feature branches are kept in individual repos. _Please add branches here._
+
+- https://github.com/michaeljclark/riscv-qemu/tree/wip-riscv-tcg-backend - _RISC-V TCG backend_
+
+#### Issue Tracker
+
+The RISC-V QEMU port uses the GitHub Issue Tracker:
+
+- https://github.com/riscv/riscv-qemu/issues
+
+#### Pull Requests
+
+Changes to the RISC-V QEMU port should go through the RISC-V QEMU port tree.
+
+Please make pull requests in GitHub to the following branches:
+
+- _qemu-for-upstream_ (well-tested features and bug fixes with `Signed-off-by` and `Reviewed-by` tags)
+- _qemu-for-testing_ (features still under development but ready for integration testing)
+
+Conventional Linux-style merge rules apply i.e. the RISC-V QEMU port maintainers rebase queued changes to upstream QEMU master, and likewise RISC-V port contributors rebase their changes to the RISC-V QEMU _for-testing_ and _for-upstream_ queues.
+
+**Note:** _these branches are periodically rebased to track upstream, add review feedback and sign-off's required by upstream QEMU, and thus commit ids can change. These branches are where changes are staged/curated and tested before being submitted upstream. These working branches are provided as a courtesy. Consumers of the RISC-V port that wish to branch from stable commit ids should use the versioned backport branches, otherwise be prepared to cherry-pick changes._
+
 ### Contributors
 
 This is a list of RISC-V QEMU Port Contributors:
